@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick any destination or describe the trip you have in mind. Build an itinerary and refine it with the AI travel assistant.">
+  <title>Plan Your Trip | Fusion Travels</title>
+  <link rel="stylesheet" href="css/fusion-pages.css">
+  <link rel="stylesheet" href="css/visual-refresh.css">
+  <script defer src="js/fusion-pages.js"></script>
+  <script defer src="js/assistant-panel.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true">↗</span>Fusion <span>Travels</span></a>
+      <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="services.html">Service</a><a href="about.html">About Us</a><a href="clients.html">Our Clients</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a></nav>
+      <a href="plan-your-trip.html" class="button top-trip" aria-current="page">Plan Your Trip</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <img src="images/Indonesia.jpg" alt="A temple gate framed by flowers in Indonesia">
+      <div class="wrap hero-inner">
+        <h1>Plan Your Trip</h1>
+        <p>Pick any destination or describe the trip you have in mind. Build an itinerary and refine it with the AI travel assistant.</p>
+        <div class="actions"><a href="#planner" class="button">Enter trip details</a><a href="#travel-assistant" class="button secondary">Ask the assistant</a></div>
+      </div>
+      <span class="hero-location">Bali, Indonesia</span>
+    </div>
+    <div class="wrap content">
+<nav class="trip-picks" aria-label="Destination inspiration">
+  <a href="?destination=Thailand#planner"><img src="images/Thailand.jpg" alt="" loading="lazy"><span>Thailand</span></a>
+  <a href="?destination=France#planner"><img src="images/France.jpg" alt="" loading="lazy"><span>France</span></a>
+  <a href="?destination=Indonesia#planner"><img src="images/Indonesia.jpg" alt="" loading="lazy"><span>Indonesia</span></a>
+</nav>
+<div class="planner-layout">
+  <form method="post" class="card planner" id="planner">
+    <h2>Trip details</h2>
+    <p>Start with any destination or route.</p>
+    <div class="field-grid">
+      <label>Leaving from<input name="origin" placeholder="e.g. Lahore" maxlength="100"></label>
+      <label>Destination or route<input id="destination" name="destination" placeholder="e.g. Tokyo and Kyoto" maxlength="160" required></label>
+      <label>Departure date<input name="departure" type="date"></label>
+      <label>Return date<input name="returnDate" type="date"></label>
+      <label>Trip length (days)<input name="days" type="number" min="1" max="365" placeholder="If dates are flexible"></label>
+      <label>Travelers<input name="travelers" type="number" min="1" max="999" value="1" required></label>
+      <label>Budget and currency<input name="budget" placeholder="e.g. USD 1,500 total" maxlength="100"></label>
+      <label>Planning help<select name="service"><option value="">Choose if relevant</option><option>Custom itineraries</option><option>Transport and stays</option><option>Family and group trips</option></select></label>
+    </div>
+    <label>Interests and needs<textarea name="interests" rows="3" maxlength="700" placeholder="Food, outdoor activities, accessibility, or a preferred pace"></textarea></label>
+    <div class="actions">
+      <button class="button" type="submit">Build my itinerary</button>
+      <button type="button" class="button secondary" id="save-trip">Save draft</button>
+    </div>
+    <p class="form-status" role="status" id="planner-status"></p>
+  </form>
+  <section class="card assistant" id="travel-assistant" aria-labelledby="assistant-title">
+    <div class="assistant-heading">
+      <div><h2 id="assistant-title">Travel assistant</h2><p id="assistant-mode" role="status">Checking AI connection…</p></div>
+      <button class="quiet" id="reset-chat" type="button">Clear chat</button>
+    </div>
+    <div class="messages" id="messages" role="log" aria-label="Travel conversation" tabindex="0">
+      <p class="message welcome">Tell me where you want to go, or ask for help choosing a destination.</p>
+    </div>
+    <div class="quick-actions" id="quick-actions" aria-label="Suggested questions">
+      <button type="button">Help me choose a destination</button>
+      <button type="button">Suggest a budget-friendly itinerary</button>
+      <button type="button">Make the pace more relaxed</button>
+    </div>
+    <form method="post" id="chat-form">
+      <label for="chat-message">Ask a follow-up</label>
+      <div class="chat-input"><textarea id="chat-message" maxlength="2500" rows="2" placeholder="e.g. Can you make day 3 accessible?" required></textarea>
+      <button class="button" type="submit">Send</button></div>
+      <label class="research" hidden><input type="checkbox" id="research"> Research online and include sources</label>
+    </form>
+    <div class="actions assistant-tools">
+      <button class="quiet" id="export-plan" type="button" disabled>Download latest reply</button>
+      <a id="share-trip" href="https://wa.me/15162600598">Share trip brief on WhatsApp</a>
+    </div>
+    <p class="form-status" id="chat-status" role="status"></p>
+  </section>
+</div>
+</div>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html">Fusion Travels</a>
+      <nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Service</a><a href="about.html">About Us</a><a href="clients.html">Our Clients</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a><a href="plan-your-trip.html">Plan Your Trip</a></nav>
+      <a href="https://wa.me/15162600598" class="footer-hotline">WhatsApp Hotline</a>
+    </div>
+  </footer>
+</body>
+</html>
